@@ -1,0 +1,25 @@
+---
+- name: Configure Web Server
+  hosts: webservers
+  become: true
+
+  tasks:
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Create DevOps user
+      user:
+        name: devopsuser
+        state: present
+        create_home: yes
+        shell: /bin/bash
+
+    - name: Start and enable Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
